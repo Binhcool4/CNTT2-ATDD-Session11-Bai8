@@ -17,3 +17,19 @@ export function generateWeeklyDates(startDate, weeks) {
   }
   return dates;
 }
+
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export function isBookingNotStarted(booking, current) {
+  return booking.date > current.date || (booking.date === current.date && booking.startTime > current.time);
+}
+
+export function isValidTimeRange(startTime, endTime) {
+  return (
+    typeof startTime === 'string' &&
+    typeof endTime === 'string' &&
+    TIME_PATTERN.test(startTime) &&
+    TIME_PATTERN.test(endTime) &&
+    endTime > startTime
+  );
+}
